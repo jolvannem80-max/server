@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aenix • SumUp HUF</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="brand-title">Aenix</div>
+          <div class="brand-sub">Forrorandi • SumUp HUF</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">Áttekintés</button>
+        <button class="nav-btn" data-view="sumup">SumUp skálázás</button>
+        <button class="nav-btn" data-view="anecta">Anecta</button>
+      </nav>
+      <div class="side-card">
+        <label>Backend URL</label>
+        <input id="apiBase" placeholder="https://szervered.onrender.com" />
+        <label>Site key</label>
+        <input id="siteKey" value="forrorandi.hu" />
+        <button id="saveConfig" class="btn full">Mentés</button>
+      </div>
+      <div class="side-card small">
+        <div class="label">Frissítés</div>
+        <div id="lastRefresh">még nem frissült</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="loginView" class="view login-view">
+        <div class="login-card">
+          <h1>Aenix belépés</h1>
+          <p>Admin vagy supervisor fiókkal lépj be, aztán indulhat a HUF radar.</p>
+          <form id="loginForm">
+            <label>Felhasználónév</label>
+            <input id="username" autocomplete="username" required />
+            <label>Jelszó</label>
+            <input id="password" type="password" autocomplete="current-password" required />
+            <button class="btn full" type="submit">Belépés</button>
+            <p id="loginMsg" class="msg"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="appView" class="view hidden">
+        <header class="topbar">
+          <div>
+            <h1 id="pageTitle">Áttekintés</h1>
+            <p id="pageSub">Forrorandi SumUp HUF irányítófal</p>
+          </div>
+          <div class="top-actions">
+            <button id="refreshNow" class="btn ghost">Frissítés</button>
+            <button id="logoutBtn" class="btn danger">Kilépés</button>
+          </div>
+        </header>
+
+        <section id="dashboardView" class="page-section">
+          <div class="cards" id="summaryCards"></div>
+          <div class="grid two">
+            <div class="panel chart-panel">
+              <div class="panel-head"><h2>30 napos bevétel</h2><span class="pill">HUF</span></div>
+              <div id="revenueChart" class="chart"></div>
+            </div>
+            <div class="panel chart-panel">
+              <div class="panel-head"><h2>Fizetések száma</h2><span class="pill">SumUp</span></div>
+              <div id="countChart" class="chart"></div>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="panel">
+              <div class="panel-head"><h2>Utolsó fizetések</h2><span class="muted">legfrissebb 10</span></div>
+              <div class="table-wrap"><table id="recentPaidTable"></table></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Státusz mix</h2><span class="muted">SumUp checkoutok</span></div>
+              <div id="statusBars" class="status-bars"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sumupView" class="page-section hidden">
+          <div class="cards" id="sumupCards"></div>
+          <div class="panel">
+            <div class="panel-head"><h2>Checkout lista</h2><span class="muted">pending / paid / cancelled / failed</span></div>
+            <div class="table-wrap"><table id="recentCheckoutsTable"></table></div>
+          </div>
+        </section>
+
+        <section id="anectaView" class="page-section hidden">
+          <div class="grid two">
+            <div class="panel">
+              <div class="panel-head"><h2>Anecta vezérlés</h2><span class="pill">AI</span></div>
+              <div class="toggle-row">
+                <span>Anecta automata mód</span>
+                <label class="switch"><input id="anectaToggle" type="checkbox"><span></span></label>
+              </div>
+              <div class="toggle-row">
+                <span>Email automatika</span>
+                <label class="switch"><input id="emailToggle" type="checkbox"><span></span></label>
+              </div>
+              <div class="toggle-row">
+                <span>Support automatika</span>
+                <label class="switch"><input id="supportToggle" type="checkbox"><span></span></label>
+              </div>
+              <button id="saveAiControl" class="btn">Mentés</button>
+              <p id="aiMsg" class="msg"></p>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Anecta napló</h2><span class="muted">utolsó 20 esemény</span></div>
+              <div id="anectaLog" class="log-box"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
